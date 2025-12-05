@@ -1,0 +1,45 @@
+{
+  "products": [
+    {
+      "name": "T-shirt EcoCart",
+      "description": "T-shirt en coton bio avec logo EcoCart.",
+      "price": 25,
+      "category": "Vêtements",
+      "imageUrl": "https://via.placeholder.com/300x200",
+      "stock": 50
+    },
+    {
+      "name": "Mug EcoCart",
+      "description": "Mug réutilisable EcoCart.",
+      "price": 12,
+      "category": "Accessoires",
+      "imageUrl": "https://via.placeholder.com/300x200",
+      "stock": 80
+    },
+    {
+      "name": "Sac en toile EcoCart",
+      "description": "Sac écoresponsable en toile.",
+      "price": 18,
+      "category": "Accessoires",
+      "imageUrl": "https://via.placeholder.com/300x200",
+      "stock": 40
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Quels sont les délais de livraison ?",
+      "answer": "Les délais de livraison sont de 3 à 5 jours ouvrables.",
+      "tags": ["livraison", "delivery", "délais"]
+    },
+    {
+      "question": "Quels moyens de paiement acceptez-vous ?",
+      "answer": "Nous acceptons actuellement PayPal comme moyen de paiement.",
+      "tags": ["paiement", "paypal", "payer"]
+    },
+    {
+      "question": "Comment créer un compte client ?",
+      "answer": "Cliquez sur le bouton « Inscription » en haut du site et remplissez le formulaire.",
+      "tags": ["compte", "inscription", "register"]
+    }
+  ]
+}

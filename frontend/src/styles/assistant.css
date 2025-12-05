@@ -1,0 +1,254 @@
+/* =========================
+   EcoCart Assistant (ChatGPT-like)
+   ========================= */
+
+.assistant-layout {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 1.2rem;
+  min-height: calc(100vh - 120px);
+}
+
+.assistant-left {
+  background: #0c0f14;
+  border: 1px solid #1c2330;
+  border-radius: 14px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.assistant-right {
+  background: #0c0f14;
+  border: 1px solid #1c2330;
+  border-radius: 14px;
+  padding: 1rem;
+  height: fit-content;
+  position: sticky;
+  top: 90px;
+}
+
+.assistant-header {
+  padding: 1rem 1.2rem;
+  border-bottom: 1px solid #1c2330;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.assistant-header h2 {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #e7f6ef;
+  margin: 0;
+}
+
+.assistant-header-actions {
+  display: flex;
+  gap: 0.6rem;
+}
+
+.btn-small {
+  background: #121824;
+  border: 1px solid #273149;
+  color: #d8e7e1;
+  padding: 0.35rem 0.6rem;
+  font-size: 0.82rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.15s;
+}
+.btn-small:hover { background: #182133; }
+
+.quick-prompts {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  padding: 0.7rem 1rem;
+  border-bottom: 1px solid #1c2330;
+}
+
+.quick-btn {
+  background: #0f1520;
+  color: #cfe9df;
+  border: 1px solid #22304a;
+  font-size: 0.82rem;
+  padding: 0.35rem 0.6rem;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: 0.15s;
+}
+.quick-btn:hover { background: #172133; }
+
+.messages {
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  overflow-y: auto;
+  height: 60vh;
+}
+
+.msg {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+}
+
+.msg .avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  background: #101624;
+  border: 1px solid #22304a;
+  font-size: 1rem;
+}
+
+.msg .bubble {
+  max-width: 85%;
+  padding: 0.8rem 0.9rem;
+  border-radius: 12px;
+  line-height: 1.5;
+  font-size: 0.95rem;
+  white-space: pre-wrap;
+}
+
+.msg.me .bubble {
+  background: #132715;
+  border: 1px solid #1f3a22;
+  color: #eaffea;
+}
+
+.msg.bot .bubble {
+  background: #121824;
+  border: 1px solid #273149;
+  color: #e8eefc;
+}
+
+.bubble.loading {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #9ad6b1;
+  animation: blink 1.2s infinite;
+}
+.dot:nth-child(2) { animation-delay: .2s; }
+.dot:nth-child(3) { animation-delay: .4s; }
+
+@keyframes blink {
+  0% { opacity: .3; transform: translateY(0); }
+  50% { opacity: 1; transform: translateY(-2px); }
+  100% { opacity: .3; transform: translateY(0); }
+}
+
+.transcript {
+  margin-top: 0.5rem;
+  font-size: 0.8rem;
+  opacity: 0.8;
+  color: #b8d9cc;
+}
+
+.input-zone {
+  display: flex;
+  gap: 0.4rem;
+  padding: 0.9rem;
+  border-top: 1px solid #1c2330;
+  background: #0a0d12;
+}
+
+.input-zone .input {
+  flex: 1;
+  background: #0f1520;
+  border: 1px solid #22304a;
+  color: #e8eefc;
+  padding: 0.7rem 0.8rem;
+  border-radius: 10px;
+  outline: none;
+  font-size: 0.95rem;
+}
+
+.btn-icon {
+  background: #0f1520;
+  border: 1px solid #22304a;
+  color: #cfe9df;
+  padding: 0.6rem 0.7rem;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: .15s;
+  font-size: 1rem;
+}
+.btn-icon:hover { background: #172133; }
+
+.btn-send {
+  background: #22c55e;
+  border: none;
+  color: #0b0f12;
+  font-weight: 700;
+  padding: 0.6rem 1rem;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: .15s;
+}
+.btn-send:hover { filter: brightness(1.05); }
+
+.assistant-right h3 {
+  margin: 0.6rem 0;
+  font-size: 1rem;
+  color: #e7f6ef;
+}
+
+.source-card {
+  background: #121824;
+  border: 1px solid #273149;
+  border-radius: 10px;
+  padding: 0.7rem;
+  margin-bottom: 0.6rem;
+}
+
+.src-file {
+  font-size: 0.85rem;
+  opacity: 0.8;
+  margin: 0.2rem 0;
+}
+
+.src-text {
+  font-size: 0.9rem;
+  margin: 0.2rem 0 0;
+}
+
+.doc-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.doc-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #121824;
+  border: 1px solid #273149;
+  border-radius: 8px;
+  padding: 0.5rem 0.6rem;
+  font-size: 0.9rem;
+}
+.doc-item button {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-size: 1rem;
+  color: #ffb0b0;
+}
+
+.muted {
+  opacity: 0.7;
+  font-size: 0.9rem;
+}
